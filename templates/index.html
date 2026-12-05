@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFTEMAT PRO · مركز قيادة Huawei B636-336</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #060913;
+      --bg-elevated: #0c1222;
+      --bg-card: rgba(15, 23, 42, 0.74);
+      --bg-input: rgba(15, 23, 42, 0.92);
+      --bg-hover: rgba(56, 189, 248, 0.08);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #0ea5e9;
+      --accent-glow: rgba(14, 165, 233, 0.25);
+      --accent-2: #6366f1;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+      --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 85% 8%, rgba(14, 165, 233, 0.13), transparent 38%),
+        radial-gradient(circle at 12% 88%, rgba(99, 102, 241, 0.11), transparent 42%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .mono { font-family: var(--font-mono); direction: ltr; display: inline-block; }
+
+    /* Dedicated Full-Screen Login Portal */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.16), transparent 45%),
+        #050811;
+      backdrop-filter: blur(22px);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 24px;
+      padding: 34px 30px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .login-hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .login-icon {
+      width: 60px; height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.38);
+    }
+    .login-hero h2 { font-size: 1.38rem; font-weight: 700; margin-bottom: 4px; }
+    .login-hero p { font-size: 0.84rem; color: var(--text-secondary); }
+    .login-form { display: flex; flex-direction: column; gap: 14px; }
+    .login-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .login-footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    /* Main Shell */
+    .shell { display: grid; grid-template-columns: 276px 1fr; min-height: 100vh; }
+
+    .sidebar {
+      background: linear-gradient(180deg, rgba(11, 17, 32, 0.96) 0%, rgba(6, 9, 19, 0.98) 100%);
+      border-left: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      backdrop-filter: blur(18px);
+      z-index: 30;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .brand-logo {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 1.08rem; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 0.74rem; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+    .ver-pill {
+      background: rgba(14, 165, 233, 0.16);
+      color: #38bdf8;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .nav-group-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 10px 12px 6px;
+      letter-spacing: 0.4px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; flex-shrink: 0; opacity: 0.85; }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.16) 0%, rgba(99, 102, 241, 0.08) 100%);
+      border-color: rgba(56, 189, 248, 0.28);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+    .nav-item.active svg { stroke: #38bdf8; opacity: 1; }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .conn-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); display: inline-block; margin-left: 7px; }
+    .dot.online { background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    .workspace { display: flex; flex-direction: column; min-width: 0; }
+
+    /* Clean Topbar without Login Inputs */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(6, 9, 19, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .page-heading h1 { font-size: 1.22rem; font-weight: 700; }
+    .page-heading p { font-size: 0.8rem; color: var(--text-secondary); }
+
+    .topbar-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .inp {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .inp:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+    }
+    .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.42); }
+    .btn-ghost { background: rgba(30, 41, 59, 0.65); border-color: var(--border); color: var(--text-primary); }
+    .btn-ghost:hover { background: rgba(51, 65, 85, 0.8); border-color: rgba(148, 163, 184, 0.3); }
+    .btn-success { background: var(--ok-bg); border-color: rgba(16, 185, 129, 0.35); color: #34d399; }
+    .btn-success:hover { background: rgba(16, 185, 129, 0.22); }
+    .btn-warn { background: var(--warn-bg); border-color: rgba(245, 158, 11, 0.35); color: #fbbf24; }
+    .btn-warn:hover { background: rgba(245, 158, 11, 0.22); }
+    .btn-danger { background: var(--err-bg); border-color: rgba(239, 68, 68, 0.35); color: #f87171; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.22); }
+
+    .content { padding: 24px 26px 40px; max-width: 1440px; width: 100%; margin: 0 auto; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .grid-equal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 20px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .card-sub { font-size: 0.78rem; color: var(--text-secondary); }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.55) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-card::after {
+      content: ""; position: absolute; top: 0; right: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--kpi-accent, #38bdf8), transparent);
+      opacity: 0.75;
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .kpi-label { font-size: 0.82rem; color: var(--text-secondary); font-weight: 500; }
+    .kpi-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12); color: #38bdf8;
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .kpi-value { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.3px; transition: color 0.2s ease; }
+    .kpi-foot { font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+
+    /* Value Flash on Instant Change */
+    .flash-update { animation: valuePop 0.35s ease; }
+    @keyframes valuePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.03); color: #38bdf8; }
+      100% { transform: scale(1); }
+    }
+
+    /* SIM Card Visual Banner */
+    .sim-hero-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(99, 102, 241, 0.18) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .sim-chip-icon {
+      width: 54px; height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: grid; place-items: center;
+      color: #1e293b; font-weight: 800; font-size: 0.75rem;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .rf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .rf-box {
+      background: rgba(6, 9, 19, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .rf-name { font-size: 0.74rem; color: var(--text-secondary); display: flex; justify-content: space-between; }
+    .rf-val { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; margin: 4px 0 8px; direction: ltr; text-align: right; }
+    .meter-track { height: 6px; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0ea5e9, #10b981); transition: width 0.35s ease; }
+
+    .meta-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .meta-item {
+      background: rgba(6, 9, 19, 0.45);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.84rem;
+    }
+    .meta-k { color: var(--text-secondary); }
+    .meta-v { font-weight: 600; color: var(--text-primary); }
+
+    .ai-banner {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(99, 102, 241, 0.12) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.74rem; font-weight: 700; color: #38bdf8;
+      background: rgba(14, 165, 233, 0.16); padding: 3px 10px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .log-feed { max-height: 215px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .log-entry {
+      background: rgba(6, 9, 19, 0.5); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.8rem;
+    }
+    .log-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 2px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.8rem; color: var(--text-secondary); font-weight: 500; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      background: rgba(15, 23, 42, 0.9); color: var(--text-secondary);
+      font-weight: 600; padding: 11px 14px; text-align: right; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 11px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+    .badge-ok { background: var(--ok-bg); color: #34d399; }
+    .badge-warn { background: var(--warn-bg); color: #fbbf24; }
+    .badge-info { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; background: rgba(6, 9, 19, 0.45);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+    }
+    .switch { position: relative; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0; background: #334155;
+      border-radius: 999px; transition: 0.25s;
+    }
+    .slider::before {
+      content: ""; position: absolute; height: 18px; width: 18px; right: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.25s;
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(-20px); }
+
+    .toast-stack { position: fixed; bottom: 22px; left: 22px; display: flex; flex-direction: column; gap: 8px; z-index: 999; }
+    .toast {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      font-size: 0.86rem;
+      backdrop-filter: blur(12px);
+      animation: slideIn 0.22s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hidden { display: none !important; }
+    canvas { width: 100%; height: 220px; display: block; border-radius: var(--radius-md); }
+
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-equal { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { height: auto; position: static; border-left: 0; border-bottom: 1px solid var(--border); }
+      .rf-grid, .form-grid, .meta-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DEDICATED LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-hero">
+      <div class="login-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.5" fill="#fff"/>
+        </svg>
+      </div>
+      <h2>ALFTEMAT PRO</h2>
+      <p>بوابة الإدارة الهندسية لراوتر Huawei B636-336</p>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <div class="field">
+        <label>عنوان بوابة الراوتر (Gateway IP)</label>
+        <input id="ipInp" class="inp mono" value="192.168.8.1" placeholder="192.168.8.1" required />
+      </div>
+      <div class="field">
+        <label>اسم المستخدم (Admin Username)</label>
+        <input id="userInp" class="inp" value="admin" placeholder="admin" required />
+      </div>
+      <div class="field">
+        <label>كلمة مرور الدخول للراوتر</label>
+        <input id="passInp" class="inp" type="password" placeholder="أدخل كلمة مرور الراوتر" autocomplete="current-password" />
+      </div>
+
+      <div class="login-actions">
+        <button type="submit" id="loginBtn" class="btn btn-primary" style="padding:12px;font-size:0.95rem">
+          تسجيل الدخول والاتصال الآمن
+        </button>
+        <button type="button" id="demoBtn" class="btn btn-ghost" style="padding:11px">
+          الدخول بوضع المعاينة التجريبي (Demo Mode)
+        </button>
+      </div>
+    </form>
+
+    <div class="login-footer-note">
+      <span>🔒 مصادقة SHA-256 محلية بالكامل · لا يتم إرسال أي بيانات خارج شبكتك</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION SHELL -->
+<div id="appShell" class="shell hidden">
+  <aside class="sidebar">
+    <div>
+      <div class="brand-box">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.5" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ALFTEMAT PRO</div>
+          <div class="brand-sub">Huawei B636-336 <span class="ver-pill">v2.9</span></div>
+        </div>
+      </div>
+
+      <div class="nav-group-label">المراقبة والاشتراك</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-tab="dash" data-title="مركز القيادة والمراقبة الفورية" data-sub="تحديث فوري للقراءات فور تغيّرها، جودة الإشارة RF، ومحرك التحسين الذكي">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          لوحة القيادة الحية
+        </button>
+        <button class="nav-item" data-tab="sub" data-title="اشتراكي ومعلومات الشريحة (SIM)" data-sub="قراءة بيانات الشريحة، المشغل، الرقم التسلسلي ICCID/IMSI، واستهلاك الباقة">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6v4H9z"/><path d="M9 14h2M13 14h2M9 18h2M13 18h2"/></svg>
+          اشتراكي والشريحة
+        </button>
+        <button class="nav-item" data-tab="net" data-title="هندسة الترددات والبرج الخلوي" data-sub="تثبيت نطاقات LTE CA، فحص الأبراج، والتحكم بالبيانات والهوائي">
+          <svg viewBox="0 0 24 24"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
+          الترددات والخلية (RF)
+        </button>
+      </nav>
+
+      <div class="nav-group-label">الشبكة والأمان</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-tab="wifi" data-title="إدارة Wi-Fi 6 والشبكة المحلية" data-sub="تكوين البث اللاسلكي، خادم DHCP، وعناوين DNS">
+          <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+          Wi-Fi و DHCP
+        </button>
+        <button class="nav-item" data-tab="devs" data-title="الأجهزة المتصلة والتحكم بالوصول" data-sub="تسمية الأجهزة، فحص الشركات المصنعة، وحظر عناوين MAC">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          الأجهزة وفلتر MAC
+        </button>
+        <button class="nav-item" data-tab="sec" data-title="الأمان وتوجيه المنافذ" data-sub="جدار الحماية، UPnP، خادم DMZ، وقواعد Port Forwarding">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          الأمان والمنافذ
+        </button>
+      </nav>
+
+      <div class="nav-group-label">الخدمات والنظام</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-tab="sms" data-title="الرسائل القصيرة وأكواد USSD" data-sub="قراءة وإرسال SMS، وفحص الرصيد والباقة مباشرة من الشريحة">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          SMS و USSD
+        </button>
+        <button class="nav-item" data-tab="sys" data-title="تشخيص العتاد وإدارة النظام" data-sub="مواصفات الراوتر، قدرات Firmware المكتشفة، وجدولة الصيانة">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          النظام والتشخيص
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="conn-pill">
+        <span><span id="connDot" class="dot online"></span><span id="connShort">متصل بالراوتر</span></span>
+        <span id="plmnBadge" class="mono" style="font-size:0.75rem;color:#38bdf8">—</span>
+      </div>
+      <button id="logoutBtn" class="btn btn-danger" style="width:100%">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="page-heading">
+        <h1 id="pageTitle">مركز القيادة والمراقبة الفورية</h1>
+        <p id="pageSub">تحديث فوري للقراءات فور تغيّرها، جودة الإشارة RF، ومحرك التحسين الذكي</p>
+      </div>
+
+      <div class="topbar-status">
+        <div class="live-chip">
+          <span class="dot online" style="margin:0"></span>
+          <span id="streamStatusTxt">بث لحظي فوري (Event-Driven)</span>
+        </div>
+        <span id="gatewayTag" class="badge badge-info mono">192.168.8.1</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dash">
+        <div class="kpi-grid">
+          <div class="kpi-card" style="--kpi-accent:#0ea5e9">
+            <div class="kpi-top">
+              <span class="kpi-label">سرعة التنزيل اللحظية</span>
+              <div class="kpi-icon">↓</div>
+            </div>
+            <div class="kpi-value mono" id="dlVal">0.00 <span style="font-size:0.9rem;color:var(--text-secondary)">Mbps</span></div>
+            <div class="kpi-foot" id="dlTotalTxt">الإجمالي: —</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent:#10b981">
+            <div class="kpi-top">
+              <span class="kpi-label">سرعة الرفع اللحظية</span>
+              <div class="kpi-icon" style="color:#10b981;background:rgba(16,185,129,0.12)">↑</div>
+            </div>
+            <div class="kpi-value mono" id="ulVal">0.00 <span style="font-size:0.9rem;color:var(--text-secondary)">Mbps</span></div>
+            <div class="kpi-foot" id="ulTotalTxt">الإجمالي: —</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent:#6366f1">
+            <div class="kpi-top">
+              <span class="kpi-label">مؤشر جودة الإشارة (SQI)</span>
+              <div class="kpi-icon" style="color:#818cf8;background:rgba(99,102,241,0.14)">◈</div>
+            </div>
+            <div class="kpi-value" id="sqiVal">—%</div>
+            <div class="kpi-foot" id="sqiGrade">بانتظار القراءة</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent:#f59e0b">
+            <div class="kpi-top">
+              <span class="kpi-label">الشبكة والعنوان الخارجي</span>
+              <div class="kpi-icon" style="color:#fbbf24;background:rgba(245,158,11,0.12)">⚡</div>
+            </div>
+            <div class="kpi-value" id="netTypeVal" style="font-size:1.25rem">—</div>
+            <div class="kpi-foot mono" id="wanIpVal">WAN: —</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">مراقبة التدفق الحي (Instant Change Stream)</div>
+                <div class="card-sub" id="rateSrc">يُحدّث الرسم فور تغيّر القراءة من الراوتر</div>
+              </div>
+              <div style="display:flex;gap:12px;font-size:0.78rem">
+                <span style="color:#38bdf8">● تنزيل</span>
+                <span style="color:#10b981">● رفع</span>
+              </div>
+            </div>
+            <canvas id="speedChart" width="880" height="220"></canvas>
+
+            <div style="margin-top:18px">
+              <div class="card-sub" style="margin-bottom:10px;font-weight:600">مقاييس الإشارة اللاسلكية الدقيقة (LTE RF Telemetry)</div>
+              <div class="rf-grid">
+                <div class="rf-box">
+                  <div class="rf-name"><span>RSRP</span><span>قوة الإشارة</span></div>
+                  <div class="rf-val" id="mRsrp">—</div>
+                  <div class="meter-track"><div class="meter-fill" id="barRsrp"></div></div>
+                </div>
+                <div class="rf-box">
+                  <div class="rf-name"><span>SINR</span><span>نقاء القناة</span></div>
+                  <div class="rf-val" id="mSinr">—</div>
+                  <div class="meter-track"><div class="meter-fill" id="barSinr"></div></div>
+                </div>
+                <div class="rf-box">
+                  <div class="rf-name"><span>RSRQ</span><span>جودة الإشارة</span></div>
+                  <div class="rf-val" id="mRsrq">—</div>
+                  <div class="meter-track"><div class="meter-fill" id="barRsrq"></div></div>
+                </div>
+                <div class="rf-box">
+                  <div class="rf-name"><span>RSSI</span><span>القدرة الكلية</span></div>
+                  <div class="rf-val" id="mRssi">—</div>
+                  <div class="meter-track"><div class="meter-fill" id="barRssi"></div></div>
+                </div>
+              </div>
+
+              <div class="meta-list">
+                <div class="meta-item"><span class="meta-k">النطاق الفعّال (Band)</span><span class="meta-v mono" id="rfBand">—</span></div>
+                <div class="meta-item"><span class="meta-k">معرّف البرج (eNB / Sector)</span><span class="meta-v mono" id="rfEnb">—</span></div>
+                <div class="meta-item"><span class="meta-k">PCI / EARFCN</span><span class="meta-v mono" id="rfPci">—</span></div>
+                <div class="meta-item"><span class="meta-k">التردد وعرض النطاق</span><span class="meta-v mono" id="rfFreq">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="card-header">
+                <div>
+                  <div class="card-title">محرك التحسين الذكي (AI Auto-Pilot)</div>
+                  <div class="card-sub">تحليل التشويش واختيار أفضل تردد تلقائياً</div>
+                </div>
+              </div>
+
+              <div class="ai-banner">
+                <div class="ai-badge">✦ توصية الذكاء الاصطناعي</div>
+                <div id="aiRec" style="font-size:0.86rem;line-height:1.6">جاري تحليل إشارة البرج والترددات...</div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+                <button id="optBtn" class="btn btn-primary" style="flex:1">تحسين ذكي فوري</button>
+                <button id="scanBtn" class="btn btn-ghost">فحص النطاقات</button>
+                <button id="pingBtn" class="btn btn-ghost">فحص Ping</button>
+              </div>
+
+              <div class="switch-row" style="margin-bottom:14px">
+                <div>
+                  <div style="font-size:0.86rem;font-weight:600">الطيار الآلي الذكي (Auto-Pilot)</div>
+                  <div style="font-size:0.75rem;color:var(--text-secondary)">التدخل التلقائي عند هبوط SQI دون 38%</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="autopilotChk" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div class="card-sub" style="margin-bottom:8px;font-weight:600">سجل العمليات الذكية</div>
+              <div class="log-feed" id="aiLogsBox">
+                <div class="log-entry" style="color:var(--text-muted)">لا توجد أحداث مسجلة بعد.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MY SUBSCRIPTION & SIM -->
+      <section id="tab-sub" class="hidden">
+        <div class="sim-hero-card">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="sim-chip-icon">SIM</div>
+            <div>
+              <div style="font-size:0.78rem;color:#38bdf8;font-weight:700;margin-bottom:2px">بطاقة المشترك والشبكة</div>
+              <h2 id="subOperatorTitle" style="font-size:1.35rem;font-weight:700">—</h2>
+              <div id="subStateBadge" style="font-size:0.84rem;color:var(--text-secondary);margin-top:2px">جاري قراءة الشريحة...</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button id="refreshSubBtn" class="btn btn-primary">تحديث قراءة الشريحة</button>
+            <button id="quickBalanceBtn" class="btn btn-ghost">فحص الرصيد عبر USSD (*116#)</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi-card" style="--kpi-accent:#0ea5e9">
+            <div class="kpi-top"><span class="kpi-label">استهلاك الشهر الحالي (إجمالي)</span><div class="kpi-icon">📊</div></div>
+            <div class="kpi-value mono" id="subMonthTotal">—</div>
+            <div class="kpi-foot" id="subMonthSplit">تنزيل: — | رفع: —</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent:#10b981">
+            <div class="kpi-top"><span class="kpi-label">رقم الشريحة (MSISDN)</span><div class="kpi-icon" style="color:#10b981;background:rgba(16,185,129,0.12)">📱</div></div>
+            <div class="kpi-value mono" id="subMsisdn" style="font-size:1.25rem">—</div>
+            <div class="kpi-foot" id="subApnFoot">APN: —</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent:#6366f1">
+            <div class="kpi-top"><span class="kpi-label">الاستهلاك التراكمي الكلي</span><div class="kpi-icon" style="color:#818cf8;background:rgba(99,102,241,0.14)">💾</div></div>
+            <div class="kpi-value mono" id="subAllTotal">—</div>
+            <div class="kpi-foot" id="subAllSplit">تنزيل: — | رفع: —</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">البيانات التقنية المقروءة من الشريحة (SIM Hardware & Profile)</div>
+              <div class="card-sub">قراءة مباشرة من سجلات المودم والشريحة المثبتة داخل الراوتر</div>
+            </div>
+          </div>
+          <div id="simDetailsGrid" class="meta-list" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+        </div>
+      </section>
+
+      <!-- TAB: NETWORK & RF -->
+      <section id="tab-net" class="hidden">
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">تثبيت نطاقات LTE ووضع الشبكة</div>
+                <div class="card-sub">اختر تردداً محدداً أو فعّل الدمج الترددي (Carrier Aggregation)</div>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="field">
+                <label>وضع الشبكة (Network Mode)</label>
+                <select id="netModeSel" class="inp">
+                  <option value="00">تلقائي (Auto 4G/3G)</option>
+                  <option value="03">4G LTE فقط (موصى به للاستقرار)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>النطاق الترددي (LTE Band)</label>
+                <select id="bandSel" class="inp">{{BAND_OPTIONS}}</select>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button id="applyBandBtn" class="btn btn-primary">تطبيق إعدادات التردد</button>
+              <button id="plmnScanBtn" class="btn btn-ghost">بحث عن الشبكات المتاحة</button>
+            </div>
+            <div id="plmnListBox" style="margin-top:14px"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">قفل البرج (Cell / PCI Lock) والتحكم بالاتصال</div>
+                <div class="card-sub">تثبيت الاتصال على خلية محددة ومنع التنقل بين الأبراج</div>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="field">
+                <label>التردد الرقمي (EARFCN)</label>
+                <input id="lockEarfcn" class="inp mono" placeholder="مثال: 1350" />
+              </div>
+              <div class="field">
+                <label>معرّف الخلية الفيزيائي (PCI)</label>
+                <input id="lockPci" class="inp mono" placeholder="مثال: 214" />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+              <button id="cellLockBtn" class="btn btn-warn">قفل البرج</button>
+              <button id="cellUnlockBtn" class="btn btn-ghost">فك القفل (تلقائي)</button>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+              <button id="dataOnBtn" class="btn btn-success">تشغيل بيانات الشريحة</button>
+              <button id="dataOffBtn" class="btn btn-danger">إيقاف بيانات الشريحة</button>
+              <select id="antennaSel" class="inp" style="width:auto">
+                <option value="0">هوائي تلقائي</option>
+                <option value="1">هوائي داخلي</option>
+                <option value="2">هوائي خارجي</option>
+              </select>
+              <button id="antennaBtn" class="btn btn-ghost">حفظ الهوائي</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: WIFI & DHCP -->
+      <section id="tab-wifi" class="hidden">
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">إعدادات البث اللاسلكي (Wi-Fi)</div>
+                <div class="card-sub">تعديل اسم الشبكة، كلمة المرور، القناة، وقوة الإرسال</div>
+              </div>
+              <button id="reloadWifiBtn" class="btn btn-ghost">تحديث</button>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="field">
+                <label>اسم الشبكة (SSID)</label>
+                <input id="ssidInp" class="inp" placeholder="Huawei_B636_Pro" />
+              </div>
+              <div class="field">
+                <label>كلمة المرور الجديدة (اتركها فارغة للإبقاء)</label>
+                <input id="wifiPassInp" class="inp" type="password" placeholder="8 أحرف على الأقل" />
+              </div>
+              <div class="field">
+                <label>حالة البث</label>
+                <select id="wifiEnSel" class="inp"><option value="1">مفعّل</option><option value="0">متوقف</option></select>
+              </div>
+              <div class="field">
+                <label>إخفاء الشبكة (Hidden SSID)</label>
+                <select id="wifiHideSel" class="inp"><option value="0">ظاهرة للجميع</option><option value="1">مخفية</option></select>
+              </div>
+              <div class="field">
+                <label>القناة (Channel)</label>
+                <select id="wifiChSel" class="inp">
+                  <option value="0">تلقائي (Auto)</option>
+                  <option value="1">1</option><option value="6">6</option><option value="11">11</option>
+                  <option value="36">36 (5GHz)</option><option value="44">44 (5GHz)</option><option value="149">149 (5GHz)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>قوة الإرسال (TX Power)</label>
+                <select id="wifiPwrSel" class="inp">
+                  <option value="100">100% (أقصى تغطية)</option>
+                  <option value="75">75% (متوازن)</option>
+                  <option value="50">50% (متوسط)</option>
+                  <option value="25">25% (توفير طاقة)</option>
+                </select>
+              </div>
+            </div>
+            <button id="saveWifiBtn" class="btn btn-primary">حفظ إعدادات Wi-Fi</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">الشبكة المحلية (LAN / DHCP / DNS)</div>
+                <div class="card-sub">تخصيص مجال العناوين وخوادم DNS السريعة</div>
+              </div>
+              <button id="reloadDhcpBtn" class="btn btn-ghost">تحديث</button>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="field"><label>عنوان الراوتر (LAN IP)</label><input id="lanIpInp" class="inp mono" value="192.168.8.1" /></div>
+              <div class="field"><label>قناع الشبكة (Netmask)</label><input id="netmaskInp" class="inp mono" value="255.255.255.0" /></div>
+              <div class="field"><label>بداية مجال DHCP</label><input id="startIpInp" class="inp mono" value="192.168.8.100" /></div>
+              <div class="field"><label>نهاية مجال DHCP</label><input id="endIpInp" class="inp mono" value="192.168.8.200" /></div>
+              <div class="field"><label>DNS الأساسي</label><input id="dns1Inp" class="inp mono" placeholder="1.1.1.1" /></div>
+              <div class="field"><label>DNS الثانوي</label><input id="dns2Inp" class="inp mono" placeholder="1.0.0.1" /></div>
+            </div>
+            <button id="saveDhcpBtn" class="btn btn-primary">حفظ إعدادات الشبكة و DNS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: DEVICES & MAC -->
+      <section id="tab-devs" class="hidden">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-header">
+            <div>
+              <div class="card-title">الأجهزة المتصلة بالشبكة حالياً</div>
+              <div class="card-sub">انقر على "تسمية" لحفظ اسم مخصص للجهاز أو "حظر" لمنعه من الاتصال</div>
+            </div>
+            <button id="refreshDevsBtn" class="btn btn-primary">تحديث القائمة</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اسم الجهاز</th>
+                  <th>الشركة المصنعة</th>
+                  <th>عنوان IP</th>
+                  <th>عنوان MAC</th>
+                  <th>نوع الاتصال</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="devsBody">
+                <tr><td colspan="6" style="text-align:center;color:var(--text-muted)">اضغط "تحديث القائمة" لعرض الأجهزة.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">قائمة الحظر (MAC Blacklist)</div>
+              <div class="card-sub">الأجهزة الممنوعة من الاتصال بالراوتر (حتى 32 عنواناً)</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+            <input id="blockMacInp" class="inp mono" placeholder="AA:BB:CC:DD:EE:FF" style="width:220px" />
+            <button id="addBlockBtn" class="btn btn-danger">إضافة إلى الحظر</button>
+          </div>
+          <div id="blockedListBox" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+        </div>
+      </section>
+
+      <!-- TAB: SECURITY & PORTS -->
+      <section id="tab-sec" class="hidden">
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">جدار الحماية و DMZ و Bridge Mode</div>
+                <div class="card-sub">إعدادات الحماية المتقدمة وتمرير الاتصال</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="form-grid">
+                <div class="field">
+                  <label>جدار الحماية الرئيسي (Firewall)</label>
+                  <select id="fwSel" class="inp"><option value="1">مفعّل</option><option value="0">معطّل</option></select>
+                </div>
+                <div class="field">
+                  <label>خدمة UPnP</label>
+                  <select id="upnpSel" class="inp"><option value="1">مفعّلة</option><option value="0">معطّلة</option></select>
+                </div>
+              </div>
+              <button id="saveFwBtn" class="btn btn-primary">حفظ Firewall و UPnP</button>
+
+              <div class="form-grid" style="border-top:1px solid var(--border);padding-top:12px">
+                <div class="field">
+                  <label>خادم DMZ</label>
+                  <select id="dmzEnSel" class="inp"><option value="0">معطّل</option><option value="1">مفعّل</option></select>
+                </div>
+                <div class="field">
+                  <label>عنوان IP لخادم DMZ</label>
+                  <input id="dmzIpInp" class="inp mono" placeholder="192.168.8.150" />
+                </div>
+              </div>
+              <button id="saveDmzBtn" class="btn btn-ghost">تحديث DMZ</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">توجيه المنافذ (Port Forwarding)</div>
+                <div class="card-sub">فتح منافذ للألعاب أو الخوادم المحلية</div>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="field"><label>اسم القاعدة</label><input id="pfName" class="inp" value="GameServer" /></div>
+              <div class="field"><label>عنوان IP الداخلي</label><input id="pfIp" class="inp mono" placeholder="192.168.8.101" /></div>
+              <div class="field"><label>المنفذ الخارجي</label><input id="pfExt" class="inp mono" placeholder="3074" /></div>
+              <div class="field"><label>المنفذ الداخلي</label><input id="pfInt" class="inp mono" placeholder="3074" /></div>
+              <div class="field">
+                <label>البروتوكول</label>
+                <select id="pfProto" class="inp"><option value="0">TCP / UDP</option><option value="1">TCP</option><option value="2">UDP</option></select>
+              </div>
+            </div>
+            <button id="addPfBtn" class="btn btn-primary">إضافة قاعدة توجيه المنفذ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SMS & USSD -->
+      <section id="tab-sms" class="hidden">
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">الرسائل القصيرة (SMS)</div>
+                <div class="card-sub">إرسال واستقبال الرسائل النصية عبر شريحة الراوتر</div>
+              </div>
+              <button id="refreshSmsBtn" class="btn btn-ghost">تحديث الوارد</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+              <input id="smsPhoneInp" class="inp mono" placeholder="رقم المستلم" />
+              <textarea id="smsBodyInp" class="inp" rows="2" placeholder="نص الرسالة..."></textarea>
+              <button id="sendSmsBtn" class="btn btn-primary">إرسال SMS</button>
+            </div>
+            <div id="smsListBox" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">أكواد الخدمة السريعة (USSD)</div>
+                <div class="card-sub">الاستعلام عن الرصيد وتفعيل الباقات مباشرة</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:14px">
+              <input id="ussdCodeInp" class="inp mono" placeholder="*116#" style="flex:1" />
+              <button id="sendUssdBtn" class="btn btn-primary">تنفيذ الكود</button>
+            </div>
+            <div id="ussdReplyBox" class="ai-banner" style="min-height:110px;white-space:pre-wrap">ستظهر استجابة الشبكة هنا بعد إرسال الكود...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SYSTEM & DIAGNOSTICS -->
+      <section id="tab-sys" class="hidden">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-header">
+            <div>
+              <div class="card-title">هوية الجهاز ومعلومات النظام (Hardware & Firmware)</div>
+              <div class="card-sub">قراءة مباشرة من سجلات الراوتر</div>
+            </div>
+            <button id="refreshSysBtn" class="btn btn-primary">تحديث البيانات</button>
+          </div>
+          <div id="infoGrid" class="meta-list" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">التحكم بالطاقة والجدولة</div>
+                <div class="card-sub">وضع العزل الخلوي، مؤشر LED، وإعادة التشغيل</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+              <button id="airOnBtn" class="btn btn-warn">تفعيل العزل الخلوي (إيقاف البيانات)</button>
+              <button id="airOffBtn" class="btn btn-ghost">استعادة بيانات الشريحة</button>
+              <button id="ledOnBtn" class="btn btn-ghost">تشغيل LED</button>
+              <button id="ledOffBtn" class="btn btn-ghost">إطفاء LED</button>
+              <button id="rebootBtn" class="btn btn-danger">إعادة تشغيل الراوتر</button>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <label style="font-size:0.84rem;color:var(--text-secondary)">إعادة تشغيل تلقائية يومية:</label>
+              <select id="schedHrSel" class="inp">
+                <option value="-1">معطّلة</option>
+                <option value="3">03:00 فجراً</option>
+                <option value="4">04:00 فجراً</option>
+                <option value="5">05:00 فجراً</option>
+              </select>
+              <button id="saveSchedBtn" class="btn btn-primary">حفظ الجدولة</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">فحص قدرات واجهة HiLink API</div>
+                <div class="card-sub">المسارات المدعومة فعلياً في إصدار Firmware المثبت</div>
+              </div>
+              <button id="probeCapBtn" class="btn btn-ghost">فحص الواجهات</button>
+            </div>
+            <div id="capGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let liveStream = null;
+let prevValues = {};
+
+function toast(msg, type='info') {
+  if (!msg) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.borderColor = type === 'err' ? 'rgba(239,68,68,0.5)' : type === 'ok' ? 'rgba(16,185,129,0.5)' : 'rgba(56,189,248,0.4)';
+  el.textContent = msg;
+  $('toastStack').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = '0.25s'; setTimeout(() => el.remove(), 260); }, 3400);
+}
+
+async function api(path, method='GET', body=null) {
+  const opts = { method, headers: {} };
+  if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  const res = await fetch(path, opts);
+  return res.json();
+}
+
+function fmtBytes(b) {
+  const n = Number(b);
+  if (!Number.isFinite(n) || n < 0) return '—';
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+  if (n < 1073741824) return (n / 1048576).toFixed(2) + ' MB';
+  return (n / 1073741824).toFixed(2) + ' GB';
+}
+
+/* Update DOM only when the value actually changed + subtle pop highlight */
+function setIfChanged(id, val, htmlMode=false) {
+  const strVal = String(val ?? '');
+  if (prevValues[id] === strVal) return false;
+  prevValues[id] = strVal;
+  const el = $(id);
+  if (!el) return false;
+  if (htmlMode) el.innerHTML = strVal;
+  else el.textContent = strVal;
+  el.classList.remove('flash-update');
+  void el.offsetWidth;
+  el.classList.add('flash-update');
+  return true;
+}
+
+/* Smooth Area Chart */
+let speedSeries = [];
+function drawChart() {
+  const c = $('speedChart');
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 4; i++) {
+    const y = (h / 5) * i;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+
+  if (speedSeries.length < 2) return;
+  const maxV = Math.max(12, ...speedSeries.map(p => Math.max(p.dl || 0, p.ul || 0))) * 1.15;
+
+  const renderSeries = (key, strokeColor, fillTop) => {
+    const pts = speedSeries.map((pt, i) => ({
+      x: (i / (speedSeries.length - 1)) * (w - 16) + 8,
+      y: h - 14 - ((pt[key] || 0) / maxV) * (h - 28)
+    }));
+
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, fillTop);
+    grad.addColorStop(1, 'rgba(6, 9, 19, 0.0)');
+
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, h - 14);
+    pts.forEach(p => ctx.lineTo(p.x, p.y));
+    ctx.lineTo(pts[pts.length - 1].x, h - 14);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = 2.4;
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.stroke();
+  };
+
+  renderSeries('dl', '#38bdf8', 'rgba(56, 189, 248, 0.24)');
+  renderSeries('ul', '#10b981', 'rgba(16, 185, 129, 0.20)');
+}
+
+/* Navigation */
+function switchTab(tabName) {
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    const isMatch = btn.dataset.tab === tabName;
+    btn.classList.toggle('active', isMatch);
+    if (isMatch) {
+      $('pageTitle').textContent = btn.dataset.title;
+      $('pageSub').textContent = btn.dataset.sub;
+    }
+  });
+  document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+  $('tab-' + tabName).classList.remove('hidden');
+
+  if (tabName === 'sub') loadSubscription();
+  if (tabName === 'wifi') { loadWifi(); loadDhcp(); }
+  if (tabName === 'devs') { loadDevs(); loadBlocked(); }
+  if (tabName === 'sms') { loadSms(); }
+  if (tabName === 'sys') { loadSysInfo(); loadCaps(); }
+}
+
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.onclick = () => switchTab(btn.dataset.tab);
+});
+
+/* Event-Driven Real-Time Stream (SSE) - fires immediately on change without 1-sec UI polling */
+function startLiveStream() {
+  stopLiveStream();
+  liveStream = new EventSource('/api/stream');
+  liveStream.onopen = () => {
+    $('streamStatusTxt').textContent = 'متصل · تحديث فوري عند التغيير';
+  };
+  liveStream.onmessage = (ev) => {
+    if (!ev.data) return;
+    let snap;
+    try { snap = JSON.parse(ev.data); } catch { return; }
+    if (!snap.authenticated) {
+      showLoginGate();
+      return;
+    }
+    applySnapshot(snap);
+  };
+  liveStream.onerror = () => {
+    $('streamStatusTxt').textContent = 'إعادة مزامنة البث الفوري...';
+  };
+}
+
+function stopLiveStream() {
+  if (liveStream) {
+    liveStream.close();
+    liveStream = null;
+  }
+}
+
+function applySnapshot(r) {
+  const d = r.device || {};
+  const ai = r.ai || {};
+  const m = ai.metrics || {};
+  const tr = r.traffic || {};
+
+  const dl = Number(tr.download_mbps ?? 0).toFixed(2);
+  const ul = Number(tr.upload_mbps ?? 0).toFixed(2);
+
+  setIfChanged('dlVal', `${dl} <span style="font-size:0.9rem;color:var(--text-secondary)">Mbps</span>`, true);
+  setIfChanged('ulVal', `${ul} <span style="font-size:0.9rem;color:var(--text-secondary)">Mbps</span>`, true);
+  setIfChanged('dlTotalTxt', `الإجمالي: ${fmtBytes(tr.total_download)}`);
+  setIfChanged('ulTotalTxt', `الإجمالي: ${fmtBytes(tr.total_upload)}`);
+  setIfChanged('rateSrc', tr.rate_source || 'تحديث فوري عند تغيّر القراءة');
+
+  speedSeries.push({ dl: Number(dl), ul: Number(ul) });
+  if (speedSeries.length > 60) speedSeries.shift();
+  drawChart();
+
+  setIfChanged('plmnBadge', d.plmn || '—');
+  setIfChanged('netTypeVal', d.network_type || '—');
+  setIfChanged('wanIpVal', `WAN: ${d.wan_ip || '—'}`);
+
+  setIfChanged('sqiVal', `${ai.sqi ?? '—'}%`);
+  if (ai.color) $('sqiVal').style.color = ai.color;
+  setIfChanged('sqiGrade', ai.grade || '');
+  setIfChanged('aiRec', (ai.recommendations || []).join(' '));
+  $('autopilotChk').checked = Boolean(r.autopilot);
+
+  setIfChanged('mRsrp', `${m.rsrp ?? '—'} dBm`);
+  setIfChanged('mSinr', `${m.sinr ?? '—'} dB`);
+  setIfChanged('mRsrq', `${m.rsrq ?? '—'} dB`);
+  setIfChanged('mRssi', `${m.rssi ?? '—'} dBm`);
+
+  const pct = (v, min, max) => Math.max(4, Math.min(100, ((Number(v) - min) / (max - min)) * 100)) + '%';
+  $('barRsrp').style.width = pct(m.rsrp, -125, -75);
+  $('barSinr').style.width = pct(m.sinr, -5, 25);
+  $('barRsrq').style.width = pct(m.rsrq, -20, -3);
+  $('barRssi').style.width = pct(m.rssi, -100, -50);
+
+  setIfChanged('rfBand', m.band || '—');
+  setIfChanged('rfEnb', `${m.enb_id || '—'} / ${m.sector_id || '—'}`);
+  setIfChanged('rfPci', `${m.pci || '—'} / ${m.earfcn || '—'}`);
+  setIfChanged('rfFreq', `${m.dl_freq_mhz || '—'} (${m.bandwidth || '—'})`);
+
+  if (Array.isArray(r.ai_logs) && r.ai_logs.length) {
+    const logsHtml = r.ai_logs.map(l =>
+      `<div class="log-entry"><div class="log-head"><span>${l.title}</span><span class="mono" style="color:var(--text-muted);font-size:0.72rem">${l.time}</span></div><div style="color:var(--text-secondary)">${l.detail}</div></div>`
+    ).join('');
+    setIfChanged('aiLogsBox', logsHtml, true);
+  }
+}
+
+/* Login / Logout State Transitions */
+function enterWorkspace(ipLabel, isDemo) {
+  $('loginScreen').classList.add('hidden');
+  $('appShell').classList.remove('hidden');
+  $('connShort').textContent = isDemo ? 'معاينة تجريبية' : 'متصل بالراوتر';
+  $('gatewayTag').textContent = isDemo ? 'DEMO MODE' : ipLabel;
+  prevValues = {};
+  speedSeries = [];
+  startLiveStream();
+  loadSubscription();
+}
+
+function showLoginGate() {
+  stopLiveStream();
+  $('appShell').classList.add('hidden');
+  $('loginScreen').classList.remove('hidden');
+}
+
+async function doLogin(demo=false) {
+  const ip = $('ipInp').value.trim() || '192.168.8.1';
+  const r = await api('/api/login', 'POST', {
+    ip, username: $('userInp').value, password: $('passInp').value, demo
+  });
+  toast(r.message, r.status === 'ok' ? 'ok' : 'err');
+  if (r.status === 'ok') {
+    enterWorkspace(ip, demo);
+  }
+}
+
+$('loginForm').onsubmit = (e) => { e.preventDefault(); doLogin(false); };
+$('demoBtn').onclick = () => doLogin(true);
+$('logoutBtn').onclick = async () => {
+  await api('/api/logout', 'POST');
+  showLoginGate();
+  toast('تم تسجيل الخروج بأمان');
+};
+
+/* Check if already authenticated on page reload */
+(async () => {
+  try {
+    const st = await api('/api/auth/status');
+    if (st.authenticated) {
+      enterWorkspace((st.base_url || '').replace(/^https?:\/\//, ''), Boolean(st.demo));
+    }
+  } catch {}
+})();
+
+/* Subscription & SIM Tab */
+async function loadSubscription() {
+  const r = await api('/api/sim/subscription');
+  if (r.status !== 'ok') return;
+  const s = r.sim || {};
+  const u = r.usage || {};
+
+  $('subOperatorTitle').textContent = `${s.operator || 'غير متاح'} (${s.plmn_code || '—'})`;
+  $('subStateBadge').textContent = `${s.state_label || '—'} · ${s.service_label || '—'}`;
+  $('subMsisdn').textContent = s.msisdn || '—';
+  $('subApnFoot').textContent = `APN: ${s.apn || '—'} (${s.ip_type || 'IPv4'})`;
+
+  $('subMonthTotal').textContent = fmtBytes(u.month_total);
+  $('subMonthSplit').textContent = `تنزيل: ${fmtBytes(u.month_download)} | رفع: ${fmtBytes(u.month_upload)}`;
+  $('subAllTotal').textContent = fmtBytes((u.total_download || 0) + (u.total_upload || 0));
+  $('subAllSplit').textContent = `تنزيل: ${fmtBytes(u.total_download)} | رفع: ${fmtBytes(u.total_upload)}`;
+
+  const items = [
+    ['حالة الشريحة (SIM Status)', s.state_label],
+    ['حالة الخدمة (Service)', s.service_label],
+    ['المشغل (Operator)', s.operator],
+    ['رمز الشبكة (PLMN)', s.plmn_code],
+    ['رقم الشريحة (MSISDN)', s.msisdn],
+    ['الرقم التسلسلي للشريحة (ICCID)', s.iccid],
+    ['هوية المشترك (IMSI)', s.imsi],
+    ['نقطة الوصول (APN)', `${s.apn_name} (${s.apn})`],
+    ['بيانات الجوال (Mobile Data)', s.mobile_data],
+    ['التجوال (Roaming)', s.roaming],
+    ['محاولات PIN المتبقية', s.pin_tries],
+    ['محاولات PUK المتبقية', s.puk_tries],
+  ];
+  $('simDetailsGrid').innerHTML = items.map(([k, v]) =>
+    `<div class="meta-item"><span class="meta-k">${k}</span><span class="meta-v mono">${v || '—'}</span></div>`
+  ).join('');
+}
+$('refreshSubBtn').onclick = () => { loadSubscription(); toast('تم تحديث معلومات الشريحة والاشتراك', 'ok'); };
+$('quickBalanceBtn').onclick = async () => {
+  switchTab('sms');
+  $('ussdCodeInp').value = '*116#';
+  $('ussdReplyBox').textContent = 'جاري الاستعلام عن الرصيد والباقة...';
+  const r = await api('/api/ussd/send', 'POST', { code: '*116#' });
+  $('ussdReplyBox').textContent = r.reply || r.message || '';
+};
+
+/* Dashboard & AI Actions */
+$('optBtn').onclick = async () => { const r = await api('/api/ai/optimize', 'POST'); toast(r.message, r.status === 'ok' ? 'ok' : 'err'); };
+$('scanBtn').onclick = async () => { toast('جاري فحص الترددات ومقارنة الجودة...'); const r = await api('/api/ai/scan', 'POST'); toast(r.message, r.status === 'ok' ? 'ok' : 'err'); };
+$('pingBtn').onclick = async () => { const r = await api('/api/net/ping', 'POST'); if (r.status === 'ok') toast(`استجابة الراوتر: ${r.gateway_ms} ms | الإنترنت: ${r.internet_ms}`, 'ok'); };
+$('autopilotChk').onchange = async (e) => { const r = await api('/api/ai/autopilot', 'POST', { enabled: e.target.checked }); toast(r.autopilot ? 'تم تفعيل الطيار الآلي الذكي' : 'تم إيقاف الطيار الآلي'); };
+
+/* Network & RF */
+$('applyBandBtn').onclick = async () => {
+  const r = await api('/api/net/band', 'POST', { network_mode: $('netModeSel').value, band: $('bandSel').value });
+  toast(r.message, r.status === 'ok' ? 'ok' : 'err');
+};
+$('plmnScanBtn').onclick = async () => {
+  toast('جاري البحث عن الشبكات...');
+  const r = await api('/api/net/plmn-scan', 'POST');
+  if (r.status === 'ok') {
+    $('plmnListBox').innerHTML = (r.networks || []).map(n => `<div class="meta-item" style="margin-bottom:6px"><span>${n.FullName} (${n.Numeric})</span><span class="badge badge-info">${n.RatLabel} · ${n.StateLabel}</span></div>`).join('');
+  } else toast(r.message, 'err');
+};
+$('cellLockBtn').onclick = async () => {
+  const r = await api('/api/net/cell-lock', 'POST', { lock: true, earfcn: $('lockEarfcn').value, pci: $('lockPci').value });
+  toast(r.message, r.status === 'ok' ? 'ok' : 'err');
+};
+$('cellUnlockBtn').onclick = async () => {
+  const r = await api('/api/net/cell-lock', 'POST', { lock: false });
+  toast(r.message, r.status === 'ok' ? 'ok' : 'err');
+};
+$('dataOnBtn').onclick = async () => { const r = await api('/api/net/dataswitch', 'POST', { enabled: true }); toast(r.message, 'ok'); };
+$('dataOffBtn').onclick = async () => { const r = await api('/api/net/dataswitch', 'POST', { enabled: false }); toast(r.message, 'warn'); };
+$('antennaBtn').onclick = async () => { const r = await api('/api/device/antenna', 'POST', { mode: $('antennaSel').value }); toast(r.message, r.status === 'ok' ? 'ok' : 'err'); };
+
+/* Wi-Fi & DHCP */
+async function loadWifi() {
+  const r = await api('/api/wlan/settings');
+  if (r.status === 'ok') {
+    $('ssidInp').value = r.ssid || '';
+    $('wifiEnSel').value = r.enabled || '1';
+    $('wifiHideSel').value = r.hide || '0';
+    $('wifiChSel').value = r.channel || '0';
+    $('wifiPwrSel').value = r.tx_power || '100';
+  }
+}
+$('reloadWifiBtn').onclick = loadWifi;
+$('saveWifiBtn').onclick = async () => {
+  const r = await api('/api/wlan/settings', 'POST', {
+    ssid: $('ssidInp').value, password: $('wifiPassInp').value, enabled: $('wifiEnSel').value,
+    hide: $('wifiHideSel').value, channel: $('wifiChSel').value, tx_power: $('wifiPwrSel').value
+  });
+  toast(r.message, r.status === 'ok' ? 'ok' : 'err');
+};
+
+async function loadDhcp() {
+  const r = await api('/api/dhcp/settings');
+  if (r.status === 'ok') {
+    $('lanIpInp').value = r.lan_ip || '';
+    $('netmaskInp').value = r.netmask || '';
+    $('startIpInp').value = r.start_ip || '';
+    $('endIpInp').value = r.end_ip || '';
+    $('dns1Inp').value = r.dns1 || '';
+    $('dns2Inp').value = r.dns2 || '';
+  }
+}
+$('reloadDhcpBtn').onclick = loadDhcp;
+$('saveDhcpBtn').onclick = async () => {
+  const r = await api('/api/dhcp/settings', 'POST', {
+    lan_ip: $('lanIpInp').value, netmask: $('netmaskInp').value, start_ip: $('startIpInp').value,
+    end_ip: $('endIpInp').value, dns1: $('dns1Inp').value, dns2: $('dns2Inp').value
+  });
+  toast(r.message, r.status === 'ok' ? 'ok' : 'err');
+};
+
+/* Devices & MAC */
+async function loadDevs() {
+  const r = await api('/api/devices');
+  if (r.status !== 'ok') return;
+  const aliases = r.aliases || {};
+  $('devsBody').innerHTML = (r.devices || []).map(d => {
+    const label = aliases[d.MacAddress] ? `${aliases[d.MacAddress]} (${d.HostName})` : d.HostName;
+    return `<tr>
+      <td><strong>${label}</strong></td>
+      <td style="color:var(--text-secondary)">${d.Vendor || '—'}</td>
+      <td class="mono">${d.IpAddress || '—'}</td>
+      <td class="mono">${d.MacAddress || '—'}</td>
+      <td><span class="badge badge-info">${d.InterfaceType || '—'}</span></td>
+      <td style="display:flex;gap:6px">
+        <button class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem" onclick="renameDev('${d.MacAddress}')">تسمية</button>
+        <button class="btn btn-danger" style="padding:4px 9px;font-size:0.76rem" onclick="blockMac('${d.MacAddress}')">حظر</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" style="text-align:center">لا توجد أجهزة متصلة حالياً.</td></tr>';
+}
+window.renameDev = async (mac) => {
+  const name = prompt('أدخل اسماً مخصصاً لهذا الجهاز:');
+  if (name === null) return;
+  const r = await api('/api/devices/alias', 'POST', { mac, alias: name });
+  if (r.status === 'ok') { toast('تم حفظ اسم الجهاز', 'ok'); loadDevs(); }
+};
+window.blockMac = async (mac) => {
+  const r = await api('/api/wlan/block', 'POST', { mac });
+  toast(r.message, r.status === 'ok' ? 'ok' : 'err');
+  loadBlocked();
+};
+async function loadBlocked() {
+  const r = await api('/api/wlan/blocked-list');
+  if (r.status === 'ok') {
+    $('blockedListBox').innerHTML = (r.blocked || []).map(m =>
+      `<span class="meta-item" style="width:auto"><span class="mono">${m}</span><button class="btn btn-ghost" style="padding:2px 8px;font-size:0.74rem" onclick="unblockMac('${m}')">رفع الحظر</button></span>`
+    ).join('') || '<span style="color:var(--text-muted);font-size:0.84rem">قائمة الحظر فارغة.</span>';
+  }
+}
+window.unblockMac = async (mac) => {
+  const r = await api('/api/wlan/unblock', 'POST', { mac });
+  toast(r.message, 'ok'); loadBlocked();
+};
+$('refreshDevsBtn').onclick = () => { loadDevs(); loadBlocked(); };
+$('addBlockBtn').onclick = () => { if ($('blockMacInp').value) { blockMac($('blockMacInp').value); $('blockMacInp').value = ''; } };
+
+/* Security */
+$('saveFwBtn').onclick = async () => { const r = await api('/api/security/update', 'POST', { kind: 'upnp_fw', firewall: $('fwSel').value, upnp: $('upnpSel').value }); toast(r.message, r.status === 'ok' ? 'ok' : 'err'); };
+$('saveDmzBtn').onclick = async () => { const r = await api('/api/security/update', 'POST', { kind: 'dmz', dmz_enabled: $('dmzEnSel').value, dmz_ip: $('dmzIpInp').value }); toast(r.message, r.status === 'ok' ? 'ok' : 'err'); };
+$('addPfBtn').onclick = async () => {
+  const r = await api('/api/security/port-forward', 'POST', { name: $('pfName').value, ip: $('pfIp').value, ext_port: $('pfExt').value, int_port: $('pfInt').value, proto: $('pfProto').value });
+  toast(r.message, r.status === 'ok' ? 'ok' : 'err');
+};
+
+/* SMS & USSD */
+async function loadSms() {
+  const r = await api('/api/sms/list');
+  if (r.status === 'ok') {
+    $('smsListBox').innerHTML = (r.messages || []).map(m =>
+      `<div class="log-entry">
+        <div class="log-head"><span class="mono">${m.Phone}</span><span style="color:var(--text-muted);font-size:0.74rem">${m.Date}</span></div>
+        <div style="margin:6px 0">${m.Content}</div>
+        <button class="btn btn-danger" style="padding:3px 8px;font-size:0.72rem" onclick="delSms('${m.Index}')">حذف</button>
+      </div>`
+    ).join('') || '<div style="color:var(--text-muted)">صندوق الوارد فارغ.</div>';
+  }
+}
+window.delSms = async (index) => { const r = await api('/api/sms/delete', 'POST', { index }); toast(r.message); loadSms(); };
+$('refreshSmsBtn').onclick = loadSms;
+$('sendSmsBtn').onclick = async () => { const r = await api('/api/sms/send', 'POST', { phone: $('smsPhoneInp').value, content: $('smsBodyInp').value }); toast(r.message, r.status === 'ok' ? 'ok' : 'err'); };
+$('sendUssdBtn').onclick = async () => {
+  $('ussdReplyBox').textContent = 'جاري إرسال الكود وانتظار رد الشبكة...';
+  const r = await api('/api/ussd/send', 'POST', { code: $('ussdCodeInp').value });
+  $('ussdReplyBox').textContent = r.reply || r.message || '';
+};
+
+/* System */
+async function loadSysInfo() {
+  const r = await api('/api/router/telemetry?refresh=1');
+  if (r.status === 'ok' && r.router) {
+    const labels = { model: 'الطراز', hardware: 'نسخة العتاد', software: 'إصدار البرنامج الثابت', webui: 'واجهة الويب', serial: 'الرقم التسلسلي', imei_masked: 'IMEI', mac: 'عنوان MAC', uptime: 'مدة التشغيل', wan_ip: 'WAN IP', operator: 'المشغل', connection_label: 'حالة الاتصال', sim_label: 'حالة الشريحة' };
+    $('infoGrid').innerHTML = Object.entries(labels).map(([k, title]) => `<div class="meta-item"><span class="meta-k">${title}</span><span class="meta-v mono">${r.router[k] || '—'}</span></div>`).join('');
+  }
+}
+async function loadCaps() {
+  const r = await api('/api/router/capabilities');
+  if (r.status === 'ok' && r.live) {
+    $('capGrid').innerHTML = Object.values(r.live).map(c =>
+      `<span class="badge ${c.detected ? 'badge-ok' : 'badge-warn'}">${c.label}: ${c.detected ? 'مدعوم' : 'غير متاح'}</span>`
+    ).join('');
+  }
+}
+$('refreshSysBtn').onclick = loadSysInfo;
+$('probeCapBtn').onclick = loadCaps;
+$('airOnBtn').onclick = async () => { const r = await api('/api/device/airplane', 'POST', { enabled: true }); toast(r.message, 'warn'); };
+$('airOffBtn').onclick = async () => { const r = await api('/api/device/airplane', 'POST', { enabled: false }); toast(r.message, 'ok'); };
+$('ledOnBtn').onclick = async () => { const r = await api('/api/router/led', 'POST', { enabled: true }); toast(r.message); };
+$('ledOffBtn').onclick = async () => { const r = await api('/api/router/led', 'POST', { enabled: false }); toast(r.message); };
+$('rebootBtn').onclick = async () => { const r = await api('/api/device/reboot', 'POST'); toast(r.message, 'warn'); };
+$('saveSchedBtn').onclick = async () => { const r = await api('/api/system/schedule', 'POST', { hour: Number($('schedHrSel').value) }); toast(r.message, 'ok'); };
+</script>
+</body>
+</html>
